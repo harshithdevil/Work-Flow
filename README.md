@@ -1,3 +1,5 @@
+# Team Name:- TEAM BYTE FORCE
+
 # TeamFlow: Team Task Tracker
 
 A simple, real-time task manager for student teams. Built for **HACK DAY 2026, Challenge 04**.
@@ -32,7 +34,7 @@ TeamFlow gives a team one clear place to organize tasks, assign owners, set dead
 - Simple home screen: greeting, progress ring, To do / Doing / Done counts, a "Needs attention" list, my tasks and my projects
 - Per-user access: you only see projects you are a member of
 - Responsive layout for desktop and mobile
-- Dark glass UI with smooth animations
+- Ai chatbot
 
 ## Tech Stack
 
