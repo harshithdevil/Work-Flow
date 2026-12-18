@@ -17,7 +17,7 @@ TeamFlow gives a team one clear place to organize tasks, assign owners, set dead
 ## How It Works (the 6-step flow)
 
 1. **Create a project**
-2. **Add team members** by email
+2. **Add team members** by email (they need to sign up first)
 3. **Create and assign tasks**
 4. **Set deadlines**
 5. **Update task status** (To do, Doing, Done)
@@ -32,7 +32,7 @@ TeamFlow gives a team one clear place to organize tasks, assign owners, set dead
 - Simple home screen: greeting, progress ring, To do / Doing / Done counts, a "Needs attention" list, my tasks and my projects
 - Per-user access: you only see projects you are a member of
 - Responsive layout for desktop and mobile
-- Dark glass UI with smooth, slowed-down animations
+- Dark glass UI with smooth animations
 
 ## Tech Stack
 
@@ -44,12 +44,23 @@ TeamFlow gives a team one clear place to organize tasks, assign owners, set dead
 | Security | Firestore Security Rules (`firestore.rules`) |
 | Built with | Google AI Studio |
 
+## Data Model
+
+```
+users/{uid}                       displayName, email, photoURL, createdAt
+projects/{projectId}              name, description, ownerId, memberIds[], createdAt
+projects/{projectId}/tasks/{id}   title, description, assigneeId, deadline,
+                                  status (Pending | In Progress | Completed),
+                                  createdBy, createdAt
+```
+
+Overdue state and all progress percentages are derived on the client from this data.
 
 ## Run Locally
 
 ```bash
-git clone https://github.com/harshithdevil/<repo-name>.git
-cd <repo-name>
+git clone https://github.com/harshithdevil/<your-repo-name>.git
+cd <your-repo-name>
 npm install
 cp .env.example .env     # fill in your Firebase web config
 npm run dev
@@ -58,24 +69,22 @@ npm run dev
 ## Firebase Setup
 
 1. Create a Firebase project and register a web app.
-2. **Authentication → Sign-in method:** enable Email/Password and Google (and Phone if you use it).
+2. **Authentication → Sign-in method:** enable Email/Password and Google.
 3. **Authentication → Settings → Authorized domains:** add your deployed domain.
 4. **Firestore Database:** create the database, then paste the contents of `firestore.rules` into the Rules tab and publish.
 5. Put your Firebase config values in `.env`.
-
-
-Overdue state and all progress percentages are derived on the client from this data.
 
 ## Security
 
 Firestore rules deny everything by default. Only members of a project can read or write that project's tasks, only the owner can delete a project, and task status values are validated. See [`firestore.rules`](firestore.rules).
 
 ## Team
-R.Harshith Krishna
-P.Durga Prasad
-M.Monish
-M.Sanjay
+
+- R. Harshith Krishna
+- P. Durga Prasad
+- M. Monish
+- M. Sanjay
 
 ## License
 
-MIT
+MIT. See [LICENSE](LICENSE).
