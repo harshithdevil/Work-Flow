@@ -1,0 +1,81 @@
+# TeamFlow: Team Task Tracker
+
+A simple, real-time task manager for student teams. Built for **HACK DAY 2026, Challenge 04**.
+
+🔗 **Live demo:** https://teamflow-2273.ai.studio/
+
+---
+
+## The Problem
+
+Student teams struggle to manage responsibilities, track deadlines and see how far a project has really come. Tasks get lost in chats, and nobody knows who is doing what.
+
+## The Solution
+
+TeamFlow gives a team one clear place to organize tasks, assign owners, set deadlines and watch live progress, with a home screen anyone can understand in five seconds.
+
+## How It Works (the 6-step flow)
+
+1. **Create a project**
+2. **Add team members** by email
+3. **Create and assign tasks**
+4. **Set deadlines**
+5. **Update task status** (To do, Doing, Done)
+6. **View overall and per-project progress**, live
+
+## Features
+
+- Sign in with Google, email and password
+- Real-time sync: changes made by one teammate appear for everyone instantly
+- Overdue detection calculated from deadlines, never stored
+- Progress ring and bars calculated from live task data
+- Simple home screen: greeting, progress ring, To do / Doing / Done counts, a "Needs attention" list, my tasks and my projects
+- Per-user access: you only see projects you are a member of
+- Responsive layout for desktop and mobile
+- Dark glass UI with smooth, slowed-down animations
+
+## Tech Stack
+
+| Layer | Technology |
+|-------|------------|
+| Frontend | React + Vite |
+| Authentication | Firebase Authentication |
+| Database | Cloud Firestore (real-time listeners) |
+| Security | Firestore Security Rules (`firestore.rules`) |
+| Built with | Google AI Studio |
+
+
+## Run Locally
+
+```bash
+git clone https://github.com/harshithdevil/<repo-name>.git
+cd <repo-name>
+npm install
+cp .env.example .env     # fill in your Firebase web config
+npm run dev
+```
+
+## Firebase Setup
+
+1. Create a Firebase project and register a web app.
+2. **Authentication → Sign-in method:** enable Email/Password and Google (and Phone if you use it).
+3. **Authentication → Settings → Authorized domains:** add your deployed domain.
+4. **Firestore Database:** create the database, then paste the contents of `firestore.rules` into the Rules tab and publish.
+5. Put your Firebase config values in `.env`.
+
+
+Overdue state and all progress percentages are derived on the client from this data.
+
+## Security
+
+Firestore rules deny everything by default. Only members of a project can read or write that project's tasks, only the owner can delete a project, and task status values are validated. See [`firestore.rules`](firestore.rules).
+
+## Team
+R.Harshith Krishna
+P.Durga Prasad
+M.Monish
+M.Sanjay
+
+## License
+
+MIT
