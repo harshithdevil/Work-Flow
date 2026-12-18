@@ -78,7 +78,7 @@ npm run dev
 
 Firestore rules deny everything by default. Only members of a project can read or write that project's tasks, only the owner can delete a project, and task status values are validated. See [`firestore.rules`](firestore.rules).
 
-## Team
+## Team byte force 
 
 - R. Harshith Krishna
 - P. Durga Prasad
