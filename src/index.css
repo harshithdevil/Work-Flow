@@ -1,0 +1,384 @@
+@import "./styles/theme.css";
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-graphite);
+    color: var(--text-primary);
+    letter-spacing: -0.005em;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Perspective stage for 3D CSS depth cards */
+.perspective-stage {
+  perspective: 1200px;
+}
+
+/* Thick glossy 3D slab surface */
+.slab-panel {
+  position: relative;
+  background: linear-gradient(
+    165deg,
+    rgba(28, 28, 38, 0.92) 0%,
+    rgba(20, 20, 27, 0.95) 100%
+  );
+  border: 1px solid var(--border-subtle);
+  border-top-color: rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.55),
+    0 22px 46px -18px rgba(0, 0, 0, 0.85),
+    0 8px 18px -6px rgba(0, 0, 0, 0.6);
+  transform-style: preserve-3d;
+}
+
+/* Frosted glass card exclusively for Login over 3D WebGL */
+.login-frosted-card {
+  position: relative;
+  background: rgba(20, 20, 27, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-top-color: rgba(255, 255, 255, 0.2);
+  border-radius: 24px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.55),
+    0 28px 60px -16px rgba(0, 0, 0, 0.88),
+    0 0 42px -18px rgba(255, 91, 31, 0.25);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+}
+
+@supports not (backdrop-filter: blur(18px)) {
+  .login-frosted-card {
+    background: rgba(20, 20, 27, 0.94);
+  }
+}
+
+/* Raised secondary slab inside panels */
+.slab-subcard {
+  position: relative;
+  background: linear-gradient(
+    165deg,
+    rgba(30, 30, 42, 0.82) 0%,
+    rgba(22, 22, 30, 0.92) 100%
+  );
+  border: 1px solid var(--border-subtle);
+  border-top-color: rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.5),
+    0 12px 26px -14px rgba(0, 0, 0, 0.78);
+}
+
+/* Pointer-tilt 3D interactive slab (desktop) */
+.tilt-slab {
+  position: relative;
+  transform: perspective(1200px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition:
+    transform calc(260ms * var(--speed)) var(--ease-entrance),
+    box-shadow calc(260ms * var(--speed)) var(--ease-entrance),
+    border-color calc(220ms * var(--speed)) var(--ease-entrance);
+  will-change: transform;
+}
+
+.tilt-slab::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: var(--spot-opacity, 0);
+  background: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(255, 255, 255, 0.085),
+    rgba(255, 91, 31, 0.04) 40%,
+    transparent 70%
+  );
+  transition: opacity calc(220ms * var(--speed)) ease;
+}
+
+/* Raised 3D CTA button: gradient fill, top highlight, 4px offset shadow, 120ms depress */
+.btn-raised-primary {
+  background: linear-gradient(180deg, var(--accent-orange-end) 0%, var(--accent-orange) 100%);
+  color: #0B0B0F;
+  border: 1px solid rgba(255, 200, 170, 0.4);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 4px 0 #9E2E06,
+    0 10px 22px -6px rgba(255, 91, 31, 0.55);
+  transition:
+    transform calc(220ms * var(--speed)) var(--ease-entrance),
+    box-shadow calc(220ms * var(--speed)) var(--ease-entrance),
+    filter calc(200ms * var(--speed)) ease;
+}
+
+.btn-raised-primary:hover:not(:disabled) {
+  transform: translate3d(0, -1px, 0);
+  filter: brightness(1.04);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 5px 0 #9E2E06,
+    0 14px 28px -6px rgba(255, 91, 31, 0.65);
+}
+
+.btn-raised-primary:active:not(:disabled) {
+  transform: translate3d(0, 3px, 0) scale(0.985);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 1px 0 #9E2E06,
+    0 4px 10px -4px rgba(255, 91, 31, 0.45);
+  transition-duration: var(--tap-duration) !important;
+}
+
+/* Raised secondary button */
+.btn-raised-secondary {
+  background: linear-gradient(180deg, #232331 0%, #181822 100%);
+  color: var(--text-primary);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 4px 0 #07070A,
+    0 10px 20px -8px rgba(0, 0, 0, 0.7);
+  transition:
+    transform calc(220ms * var(--speed)) var(--ease-entrance),
+    box-shadow calc(220ms * var(--speed)) var(--ease-entrance),
+    border-color calc(200ms * var(--speed)) ease;
+}
+
+.btn-raised-secondary:hover:not(:disabled) {
+  transform: translate3d(0, -1px, 0);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.btn-raised-secondary:active:not(:disabled) {
+  transform: translate3d(0, 3px, 0) scale(0.985);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 1px 0 #07070A;
+  transition-duration: var(--tap-duration) !important;
+}
+
+/* Danger raised button */
+.btn-raised-danger {
+  background: linear-gradient(180deg, #FF5572 0%, #FF3B5C 100%);
+  color: #0B0B0F;
+  border: 1px solid rgba(255, 190, 200, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    0 4px 0 #99162D,
+    0 10px 22px -6px rgba(255, 59, 92, 0.5);
+  transition:
+    transform calc(220ms * var(--speed)) var(--ease-entrance),
+    box-shadow calc(220ms * var(--speed)) var(--ease-entrance);
+}
+
+.btn-raised-danger:active:not(:disabled) {
+  transform: translate3d(0, 3px, 0) scale(0.985);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 1px 0 #99162D;
+  transition-duration: var(--tap-duration) !important;
+}
+
+/* Quiet micro-button tap feedback stays 120ms */
+.btn-motion {
+  transition:
+    transform calc(200ms * var(--speed)) var(--ease-entrance),
+    opacity calc(200ms * var(--speed)) ease,
+    border-color calc(200ms * var(--speed)) ease;
+}
+
+.btn-motion:hover:not(:disabled) {
+  transform: translate3d(0, -1px, 0);
+}
+
+.btn-motion:active:not(:disabled) {
+  transform: scale(0.97);
+  transition-duration: var(--tap-duration) !important;
+}
+
+/* Glossy 3D progress tube */
+.tube-track {
+  background: #0D0D13;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.85),
+    0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.tube-fill {
+  position: relative;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+    0 0 12px -2px rgba(255, 91, 31, 0.45);
+  transition: transform calc(460ms * var(--speed)) var(--ease-entrance);
+}
+
+/* Kanban card 3D lift on hover and drag */
+.kanban-card {
+  transform: perspective(1200px) translate3d(0, 0, 0);
+  transition:
+    transform calc(240ms * var(--speed)) var(--ease-entrance),
+    box-shadow calc(240ms * var(--speed)) var(--ease-entrance),
+    border-color calc(200ms * var(--speed)) var(--ease-entrance),
+    opacity calc(200ms * var(--speed)) ease;
+}
+
+.kanban-card:hover {
+  transform: perspective(1200px) translate3d(0, -3px, 16px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.55),
+    0 24px 36px -14px rgba(0, 0, 0, 0.9);
+}
+
+.kanban-card-dragging {
+  transform: perspective(1200px) translate3d(0, -6px, 28px) scale(1.02) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 32px 48px -12px rgba(0, 0, 0, 0.95),
+    0 0 28px -8px rgba(255, 91, 31, 0.45) !important;
+  opacity: 0.85;
+}
+
+/* Subtle noise texture */
+.noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity: 0.03;
+}
+
+/* Studio CGI lighting idle drift (1.8x slower via --speed) */
+@keyframes glow-drift-orange {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(36px, 24px, 0) scale(1.05); }
+}
+
+@keyframes glow-drift-cobalt {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-34px, -28px, 0) scale(1.04); }
+}
+
+.animate-glow-orange {
+  animation: glow-drift-orange calc(18s * var(--speed)) ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-glow-cobalt {
+  animation: glow-drift-cobalt calc(21s * var(--speed)) ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes stage-float {
+  0%, 100% { transform: translate3d(0, -10px, 0); }
+  50% { transform: translate3d(0, 10px, 0); }
+}
+
+.animate-stage-float {
+  animation: stage-float calc(5.2s * var(--speed)) ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Entrances & staggers (all multiplied by --speed) */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-page-enter {
+  animation: page-enter calc(300ms * var(--speed)) var(--ease-entrance) both;
+}
+
+@keyframes card-stagger {
+  from {
+    opacity: 0;
+    transform: perspective(1200px) translate3d(0, 12px, -12px);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1200px) translate3d(0, 0, 0);
+  }
+}
+
+.animate-card-stagger {
+  animation: card-stagger calc(320ms * var(--speed)) var(--ease-entrance) both;
+  animation-delay: calc(var(--stagger, 0) * 45ms * var(--speed));
+}
+
+@keyframes modal-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-panel-in {
+  from {
+    opacity: 0;
+    transform: perspective(1200px) scale(0.95) translate3d(0, 10px, -20px);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1200px) scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-modal-backdrop {
+  animation: modal-backdrop-in calc(220ms * var(--speed)) ease-out both;
+}
+
+.animate-modal-panel {
+  animation: modal-panel-in calc(280ms * var(--speed)) var(--ease-entrance) both;
+}
+
+/* Subtle dark scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-graphite);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(154, 154, 174, 0.28);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 91, 31, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-glow-orange,
+  .animate-glow-cobalt,
+  .animate-stage-float {
+    animation: none !important;
+  }
+  .tilt-slab,
+  .tilt-slab::after {
+    transform: none !important;
+    transition: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

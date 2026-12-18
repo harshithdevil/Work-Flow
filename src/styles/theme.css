@@ -1,0 +1,42 @@
+:root {
+  color-scheme: dark;
+
+  /* Global Motion Speed Multiplier (1.8x slower) */
+  --speed: 1.8;
+  --ease-entrance: cubic-bezier(0.22, 1, 0.36, 1);
+  --tap-duration: 120ms;
+
+  /* Fonts */
+  --font-display: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Graphite Depth Surfaces */
+  --bg-graphite: #0B0B0F;
+  --bg-surface: #14141B;
+  --bg-raised: #1C1C26;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-highlight: rgba(255, 255, 255, 0.16);
+
+  /* Text Hierarchy (WCAG AA+) */
+  --text-primary: #F5F5F7;
+  --text-secondary: #9A9AAE;
+
+  /* Accents */
+  --accent-orange: #FF5B1F;
+  --accent-orange-end: #FF8A3D;
+  --accent-cobalt: #3B5BFF;
+  --accent-cobalt-text: #8AA0FF;
+  --accent-violet: #8B5CF6;
+
+  /* Semantic Statuses */
+  --status-pending: #FFC53D;
+  --status-in-progress: #3B5BFF;
+  --status-completed: #22C55E;
+  --status-overdue: #FF3B5C;
+
+  /* Studio CGI Rim & Fill Lighting */
+  --glow-orange: rgba(255, 91, 31, 0.34);
+  --glow-cobalt: rgba(59, 91, 255, 0.32);
+  --glow-violet: rgba(139, 92, 246, 0.18);
+}

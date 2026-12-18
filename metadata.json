@@ -1,0 +1,6 @@
+{
+  "name": "TeamFlow",
+  "description": "TeamFlow – Professional Team Task Tracker for organizing projects, assigning responsibilities, tracking deadlines, and monitoring progress.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

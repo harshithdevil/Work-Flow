@@ -1,0 +1,140 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Authenticated user profile indexed by Firebase Auth UID for project membership and assignee display.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Authentication UID matching the document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display name or email prefix shown in greetings and assignee lists."
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160,
+          "description": "Lowercase normalized email address used for member lookup."
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional profile photo URL from authentication provider, or empty string."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set on profile creation."
+        }
+      },
+      "required": ["uid", "displayName", "email", "photoURL", "createdAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Collaborative team project owned by a user with up to 25 members.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Project title."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "Project summary."
+        },
+        "color": {
+          "type": "string",
+          "enum": ["indigo", "cyan", "emerald", "amber", "sky", "violet"],
+          "description": "Accent marker identifier."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "UID of the project creator/owner."
+        },
+        "memberIds": {
+          "type": "array",
+          "description": "List of member UIDs (1 to 25) including ownerId."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set on project creation."
+        }
+      },
+      "required": ["name", "description", "color", "ownerId", "memberIds", "createdAt"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Task document stored under a parent project subcollection.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Non-empty task title."
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Optional task notes."
+        },
+        "assigneeId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "UID of the assigned project member, or empty string if unassigned."
+        },
+        "deadline": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore Timestamp representing task due date."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "In Progress", "Completed"],
+          "description": "Workflow status."
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "UID of the user who created the task."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set on task creation."
+        }
+      },
+      "required": ["title", "description", "assigneeId", "deadline", "status", "createdBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profile documents indexed by UID; readable by signed-in users for email lookup, writable only by the owner."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Team projects accessible only to UIDs listed in memberIds."
+    },
+    "/projects/{projectId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/Task" },
+      "description": "Project-scoped tasks gated by parent project membership."
+    }
+  }
+}
