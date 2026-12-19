@@ -8,7 +8,7 @@ A simple, real-time task manager for student teams. Built for **HACK DAY 2026, C
 
 ---
 
-## The Problem
+## The Problem 
 
 Student teams struggle to manage responsibilities, track deadlines and see how far a project has really come. Tasks get lost in chats, and nobody knows who is doing what.
 
