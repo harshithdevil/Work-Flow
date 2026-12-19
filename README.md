@@ -6,6 +6,11 @@ A simple, real-time task manager for student teams. Built for **HACK DAY 2026, C
 
 🔗 **Live demo:** https://teamflow-taskhandler.ai.studio/
 
+## Try it in 60 seconds (no sign-up)
+1. Open the live link and click **Try the demo**.
+2. Open **Sample: Website Launch** and change a task's status. The progress ring updates instantly.
+3. Create a task with yesterday's date. It appears as **Overdue**.
+4. Open the **Assistant** (bottom right) and ask "What's overdue?"
 ---
 
 ## The Problem 
