@@ -4,7 +4,8 @@
 
 A simple, real-time task manager for student teams. Built for **HACK DAY 2026, Challenge 04**.
 
-🔗 **Live demo:** https://teamflow-taskhandler.ai.studio/
+🔗 **Live demo:** 
+https://teamflow-taskhandler.ai.studio/
 
 ## Try it in 60 seconds (no sign-up)
 1. Open the live link and click **Try the demo**.
